@@ -1,73 +1,75 @@
 package com.example.myapplication.ui
 
 import android.app.Application
-import android.content.ComponentName
-import android.content.Context
-import android.content.Intent
-import android.content.ServiceConnection
+import android.content.*
+import android.os.Build
 import android.os.IBinder
+import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.myapplication.service.NmeaService
 import com.example.myapplication.service.NmeaUiState
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import com.example.myapplication.journal.JournalRepository
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
-
     private var service: NmeaService? = null
-    private var isBound = false
-
+    private var bindingRequested = false
+    private var stateJob: Job? = null
     private val _uiState = MutableStateFlow(NmeaUiState())
-    val uiState: StateFlow<NmeaUiState> = _uiState.asStateFlow()
-
+    val uiState = _uiState.asStateFlow()
+    val journalState = JournalRepository.state
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName, binder: IBinder) {
-            service = (binder as NmeaService.LocalBinder).getService()
-            isBound = true
-            // Подписываемся на StateFlow сервиса и ретранслируем в ViewModel
-            viewModelScope.launch {
-                service!!.uiState.collect { state ->
-                    _uiState.value = state
-                }
+            val connected = (binder as NmeaService.LocalBinder).getService()
+            service = connected
+            stateJob?.cancel()
+            stateJob = viewModelScope.launch {
+                connected.uiState.collect { _uiState.value = it.copy(isServiceReady = true) }
             }
         }
-
         override fun onServiceDisconnected(name: ComponentName) {
-            service = null
-            isBound = false
+            service = null; stateJob?.cancel()
+            _uiState.value = _uiState.value.copy(isConnected = false, isConnecting = false, isServiceReady = false)
         }
     }
 
-    /** Запустить сервис и привязаться к нему */
-    fun bindService() {
+    init {
         val ctx = getApplication<Application>()
         val intent = Intent(ctx, NmeaService::class.java)
-        ctx.startService(intent)
-        ctx.bindService(intent, connection, Context.BIND_AUTO_CREATE)
+        if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(intent) else ctx.startService(intent)
+        bindingRequested = ctx.bindService(intent, connection, Context.BIND_AUTO_CREATE)
     }
 
-    /** Отвязаться от сервиса (сервис продолжит работать в фоне) */
-    fun unbindService() {
-        if (isBound) {
-            getApplication<Application>().unbindService(connection)
-            isBound = false
+    fun connect(host: String, port: Int) = service?.startListening(host, port)
+    fun disconnect() = service?.stopListening()
+    fun setHeadingCorrection(degrees: Double) = service?.setHeadingCorrection(degrees)
+    fun setWindCorrection(degrees: Double) = service?.setWindCorrection(degrees)
+    fun setKeelLength(meters: Double) = service?.setKeelLength(meters)
+    fun resetSensorOffsets() = service?.resetSensorOffsets()
+    fun setSoundEnabled(enabled: Boolean) = service?.setSoundEnabled(enabled)
+    fun setUpwindSearchEnabled(enabled: Boolean) = service?.setUpwindSearchEnabled(enabled)
+
+    fun chooseJournalFolder(uri: Uri, onResult: (Result<Unit>) -> Unit) {
+        viewModelScope.launch { onResult(JournalRepository.chooseFolder(getApplication(), uri)) }
+    }
+
+    fun selectJournal(id: String) {
+        viewModelScope.launch {
+            val result = JournalRepository.select(getApplication(), id)
+            result.exceptionOrNull()?.let { JournalRepository.reportError("Не удалось открыть журнал: ${it.message.orEmpty()}") }
         }
     }
 
-    fun connect(host: String, port: Int) {
-        service?.startListening(host, port)
-    }
-
-    /** Остановить приём данных */
-    fun disconnect() {
-        service?.stopListening()
+    fun exportJournal(id: String, destination: Uri, onResult: (Result<Unit>) -> Unit) {
+        viewModelScope.launch { onResult(JournalRepository.export(getApplication(), id, destination)) }
     }
 
     override fun onCleared() {
+        stateJob?.cancel()
+        if (bindingRequested) getApplication<Application>().unbindService(connection)
         super.onCleared()
-        unbindService()
     }
 }

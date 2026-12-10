@@ -1,4 +1,8 @@
 <resources>
+    <string name="upwind_search">Поиск угла лавировки</string>
+    <string name="upwind_angle">Угол лавировки</string>
+    <string name="upwind_vmg">VMGup, уз</string>
+    <string name="race_polar_speed">По поларе, уз</string>
     <string name="app_name">YDWG</string>
     <string name="btn_connect">Подключить</string>
     <string name="btn_disconnect">Отключить</string>

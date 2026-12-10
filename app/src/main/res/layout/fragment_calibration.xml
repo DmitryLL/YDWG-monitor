@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@android:color/black" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Оформление и звук" android:textSize="18sp" android:layout_marginBottom="8dp" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchTheme"
+            android:layout_width="match_parent" android:layout_height="48dp" android:text="Стиль день / ночь"
+            android:textSize="14sp" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchSound"
+            android:layout_width="match_parent" android:layout_height="48dp" android:text="Звук предупреждения о течении"
+            android:textSize="12sp" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchUpwindSearch"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:text="@string/upwind_search" android:textSize="12sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Подключение" android:textSize="18sp" android:layout_marginTop="24dp" />
+        <EditText android:id="@+id/etHost" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:hint="Адрес шлюза" android:inputType="textUri" android:singleLine="true" />
+        <EditText android:id="@+id/etPort" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:hint="TCP-порт" android:inputType="number" android:singleLine="true" />
+        <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Отключено" android:textSize="12sp" android:layout_marginTop="8dp" />
+        <Button android:id="@+id/btnConnect" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Подключить" android:layout_marginTop="8dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Поправки датчиков" android:textSize="18sp" android:layout_marginTop="24dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Поправка со знаком прибавляется к показанию датчика." android:textSize="12sp"
+            android:layout_marginVertical="8dp" />
+        <Button android:id="@+id/btnHeadingCorrection" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Корректировка датчика магнитного курса" />
+        <TextView android:id="@+id/tvNorthOffset" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Поправка: 0.0°" android:textSize="12sp" android:layout_marginBottom="12dp" />
+        <Button android:id="@+id/btnWindCorrection" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Ручная корректировка направления ветра" />
+        <TextView android:id="@+id/tvWindOffset" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Поправка: 0.0°" android:textSize="12sp" android:layout_marginBottom="12dp" />
+        <Button android:id="@+id/btnKeelCorrection" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Поправка глубины под килем" />
+        <TextView android:id="@+id/tvKeelValue" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Вычитаем из глубины: 0.0 м" android:textSize="12sp" android:layout_marginBottom="12dp" />
+        <Button android:id="@+id/btnResetOffsets" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Сбросить поправки датчиков" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Судовой журнал" android:textSize="18sp" android:layout_marginTop="24dp" />
+        <Button android:id="@+id/btnJournalFolder" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Место хранения судового журнала" />
+        <TextView android:id="@+id/tvJournalFolder" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Выберите папку для файлов" android:textSize="12sp" android:layout_marginVertical="8dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="При каждом подключении создаётся новый TXT-файл. Выбранная папка применяется со следующего подключения. Копии журналов также доступны во вкладке «Судовой журнал»."
+            android:textSize="12sp" android:layout_marginBottom="16dp" />
+    </LinearLayout>
+</ScrollView>

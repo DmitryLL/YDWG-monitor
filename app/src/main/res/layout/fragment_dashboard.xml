@@ -1,0 +1,76 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/black">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+        <TextView android:id="@+id/tvWindSide" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:text="относительно носа" android:textSize="12sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvApparentWind" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="вымпельный ветер, °" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvTwa" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="угол истинного ветра, °" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvBoatSpeed" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="скорость яхты, уз" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvCalcSpeed" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="расчётная скорость, уз" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvTws" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="истинный ветер, уз" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvTwd" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="курс истинного ветра, °" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvCurrent" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="течение, уз" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvDashSog" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="SOG, уз" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvDashHeading" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="курс яхты, °" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/tvDashDepth" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="под килем, м" android:textSize="11sp" android:textColor="@color/instrument_text" />
+    </LinearLayout></LinearLayout></LinearLayout></ScrollView>

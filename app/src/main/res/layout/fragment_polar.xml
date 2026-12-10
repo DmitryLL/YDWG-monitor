@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/black">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Полярная таблица" android:textSize="20sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Строки — угол истинного ветра от носа, °. Столбцы — скорость истинного ветра, уз. В ячейках — скорость яхты, уз. Промежуточные ячейки рассчитываются по соседним значениям."
+            android:textSize="12sp" android:layout_marginVertical="12dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Button android:id="@+id/btnPolarEdit" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Ручной ввод" />
+            <Button android:id="@+id/btnPolarSave" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Сохранить" android:layout_marginStart="8dp" />
+        </LinearLayout>
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:scrollbars="horizontal" android:fillViewport="false">
+            <TableLayout android:id="@+id/polarTable" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </HorizontalScrollView>
+    </LinearLayout>
+</ScrollView>

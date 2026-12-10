@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp" android:background="@android:color/black">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Судовой журнал" android:textSize="20sp" />
+    <Spinner android:id="@+id/journalSessions" android:layout_width="match_parent" android:layout_height="56dp"
+        android:contentDescription="Выбрать журнал подключения" />
+    <TextView android:id="@+id/journalStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Открываем журналы…" android:textSize="12sp" android:layout_marginTop="4dp" />
+    <TextView android:id="@+id/journalLocation" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="11sp" android:layout_marginTop="8dp" />
+    <TextView android:id="@+id/journalError" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="12sp" android:visibility="gone" android:layout_marginTop="8dp" />
+    <Button android:id="@+id/btnJournalSave" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="СОХРАНИТЬ" android:layout_marginVertical="8dp" />
+    <TextView android:id="@+id/journalPreviewNotice" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Каждая строка — JSON. Скорости — узлы, глубина — метры, углы — градусы."
+        android:textSize="10sp" android:layout_marginBottom="8dp" />
+    <ScrollView android:id="@+id/journalScroll" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:fillViewport="true">
+            <TextView android:id="@+id/journalText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="12sp" android:textIsSelectable="true" android:fontFamily="sans-serif-black"
+                android:paddingBottom="12dp" android:lineSpacingExtra="8dp" android:scrollHorizontally="true" />
+        </HorizontalScrollView>
+    </ScrollView>
+</LinearLayout>

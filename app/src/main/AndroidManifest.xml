@@ -10,7 +10,9 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <!-- Foreground Service — работа в фоне при свёрнутом приложении -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- Keep the 10-second journal timer running while connected with the display off. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Уведомление о работе сервиса (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
@@ -36,7 +38,7 @@
         <!-- Foreground Service: собирает NMEA данные когда приложение свёрнуто -->
         <service
             android:name=".service.NmeaService"
-            android:foregroundServiceType="dataSync"
+            android:foregroundServiceType="connectedDevice"
             android:enabled="true"
             android:exported="false" />
 

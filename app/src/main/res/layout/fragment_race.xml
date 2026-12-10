@@ -1,0 +1,124 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/black"
+    android:orientation="vertical" android:padding="8dp" android:keepScreenOn="true">
+    <TextView android:id="@+id/raceRecord" android:layout_width="match_parent" android:layout_height="24dp"
+        android:gravity="center" android:text="Рекорд скорости" android:textSize="14sp" android:visibility="invisible" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3"
+        android:orientation="horizontal" android:baselineAligned="false">
+        <LinearLayout android:id="@+id/raceUpwindTarget"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="36dp"
+                android:gravity="center" android:text="@string/upwind_angle"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp"
+                android:autoSizeMaxTextSize="15sp" android:maxLines="2" />
+            <TextView android:id="@+id/raceUpwindAngle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:textSize="28sp" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2"
+        android:orientation="vertical" android:gravity="center">
+        <TextView android:layout_width="match_parent" android:layout_height="30dp" android:gravity="center"
+            android:text="вымпельный ветер" android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="18sp" android:maxLines="2" />
+        <TextView android:id="@+id/raceWind" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:gravity="center" android:text="—" android:fontFamily="sans-serif-black"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="24sp" android:autoSizeMaxTextSize="140sp"
+            android:maxLines="1" android:includeFontPadding="false" />
+        <TextView android:id="@+id/raceWindSide" android:layout_width="match_parent" android:layout_height="24dp"
+            android:text="относительно носа" android:gravity="center" android:textSize="12sp" />
+        </LinearLayout>
+        <Space android:id="@+id/raceUpwindSpacer" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1" android:visibility="gone" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+        android:orientation="horizontal" android:baselineAligned="false">
+    <LinearLayout android:id="@+id/raceUpwindSpeedCell"
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:paddingHorizontal="4dp" android:visibility="invisible">
+        <TextView style="@style/RaceUpwindSpeedLabel"
+            android:text="@string/upwind_vmg" />
+        <TextView android:id="@+id/raceVmgUp" style="@style/RaceUpwindSpeedValue" />
+        <TextView style="@style/RaceUpwindSpeedLabel"
+            android:text="@string/race_polar_speed" />
+        <TextView android:id="@+id/racePolarSpeed" style="@style/RaceUpwindSpeedValue" />
+    </LinearLayout><LinearLayout
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.25"
+        android:orientation="vertical" android:gravity="center" android:paddingHorizontal="4dp">
+        <TextView
+            android:layout_width="match_parent" android:layout_height="36dp" android:text="скорость, уз" android:gravity="center"
+            android:textColor="@color/instrument_text" android:fontFamily="sans-serif-black"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:maxLines="2" />
+        <TextView android:id="@+id/raceSpeed" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="90sp"
+            android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout><LinearLayout android:id="@+id/raceCurrentCell"
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:paddingHorizontal="4dp">
+        <TextView android:id="@+id/raceCurrentLabel"
+            android:layout_width="match_parent" android:layout_height="36dp" android:text="течение, уз" android:gravity="center"
+            android:textColor="@color/instrument_text" android:fontFamily="sans-serif-black"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:maxLines="2" />
+        <TextView android:id="@+id/raceCurrent" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="56sp"
+            android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+        android:orientation="horizontal" android:baselineAligned="false">
+    <LinearLayout
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:paddingHorizontal="4dp">
+        <TextView
+            android:layout_width="match_parent" android:layout_height="36dp" android:text="курс ветра, °" android:gravity="center"
+            android:textColor="@color/instrument_text" android:fontFamily="sans-serif-black"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:maxLines="2" />
+        <TextView android:id="@+id/raceWindCourse" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="64sp"
+            android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout><LinearLayout
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.25"
+        android:orientation="vertical" android:gravity="center" android:paddingHorizontal="4dp">
+        <TextView
+            android:layout_width="match_parent" android:layout_height="36dp" android:text="курс яхты, °" android:gravity="center"
+            android:textColor="@color/instrument_text" android:fontFamily="sans-serif-black"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:maxLines="2" />
+        <TextView android:id="@+id/raceHeading" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="76sp"
+            android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout>
+        <Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+        android:orientation="horizontal" android:baselineAligned="false">
+    <LinearLayout
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:paddingHorizontal="4dp">
+        <TextView
+            android:layout_width="match_parent" android:layout_height="36dp" android:text="скорость ветра, уз" android:gravity="center"
+            android:textColor="@color/instrument_text" android:fontFamily="sans-serif-black"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:maxLines="2" />
+        <TextView android:id="@+id/raceWindSpeed" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="64sp"
+            android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout>
+        <Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.25" />
+    <LinearLayout
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:paddingHorizontal="4dp">
+        <TextView
+            android:layout_width="match_parent" android:layout_height="36dp" android:text="глубина, м" android:gravity="center"
+            android:textColor="@color/instrument_text" android:fontFamily="sans-serif-black"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:maxLines="2" />
+        <TextView android:id="@+id/raceDepth" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:text="—" android:gravity="center" android:fontFamily="sans-serif-black" android:textColor="@color/instrument_text"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="64sp"
+            android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

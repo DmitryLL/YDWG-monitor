@@ -15,8 +15,8 @@ android {
         applicationId = "com.example.myapplication"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 6
+        versionName = "1.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -42,6 +42,10 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+
+    // Вкладки со свайпом
+    implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.viewpager2)
 
     // Room — локальная база данных
     implementation(libs.room.runtime)

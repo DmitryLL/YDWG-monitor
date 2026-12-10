@@ -68,7 +68,7 @@ object NmeaParser {
      * @return список измерений (может быть пустым)
      */
     fun parse(line: String, headingDeg: Double? = null): List<NmeaData> {
-        val parts = line.trim().split(" ")
+        val parts = line.trim().split(Regex("\\s+"))
         // Минимум: время, направление, заголовок, хотя бы 1 байт данных
         if (parts.size < 4) return emptyList()
 
@@ -78,7 +78,7 @@ object NmeaParser {
         val header = parts[2].toLongOrNull(16) ?: return emptyList()
         val pgn = extractPgn(header)
 
-        val payload = parts.drop(3).mapNotNull { it.toIntOrNull(16) }
+        val payload = parts.drop(3).map { it.toIntOrNull(16)?.takeIf { value -> value in 0..255 } ?: return emptyList() }
 
         return when (pgn) {
             PGN_VESSEL_HEADING -> parseVesselHeading(payload, line)
@@ -151,7 +151,7 @@ object NmeaParser {
      * Чтобы получить пеленг относительно севера, прибавляем курс судна.
      */
     private fun parseWindData(payload: List<Int>, raw: String, headingDeg: Double?): List<NmeaData> {
-        if (payload.size < 5) return emptyList()
+        if (payload.size < 6 || (payload[5] and 0x07) != 2) return emptyList()
 
         val result = mutableListOf<NmeaData>()
 

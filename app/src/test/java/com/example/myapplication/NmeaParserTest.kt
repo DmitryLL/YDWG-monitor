@@ -146,4 +146,12 @@ class NmeaParserTest {
         // Слишком короткая строка
         assertTrue(NmeaParser.parse("garbage").isEmpty())
     }
+
+    @Test fun rawWhitespaceIsAcceptedButMalformedBytesAreNotShifted() {
+        assertEquals(2,NmeaParser.parse(windLine.replace(" ","   ")).size)
+        assertTrue(NmeaParser.parse(windLine.replace("E8","XX")).isEmpty())
+    }
+    @Test fun trueWindFramesAreNotMistakenForApparentWind() {
+        assertTrue(NmeaParser.parse(windLine.replace("02 FF FF","00 FF FF")).isEmpty())
+    }
 }
